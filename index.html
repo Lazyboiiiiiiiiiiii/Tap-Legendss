@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101326">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tap Legends">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Tap Legends 3.0</title>
+<style>
+:root{--bg:#101326;--panel:#1b2140;--panel2:#252d50;--gold:#ffd166;--cyan:#67e8f9;--pink:#ff6b9a;--green:#80ed99;--muted:#aab2d5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#28335d 0,#101326 54%);color:#f5f6ff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;min-height:100vh;padding:env(safe-area-inset-top) 12px calc(82px + env(safe-area-inset-bottom));}
+.wrap{max-width:650px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 10px}.logo{font-weight:1000;letter-spacing:1px;color:var(--gold);font-size:20px;text-shadow:2px 2px #8a4b18}.sub{font-size:10px;color:var(--muted);margin-top:4px}.pill{background:#30395f;border:1px solid #4b5684;border-radius:20px;padding:7px 10px;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.stat,.panel{background:linear-gradient(145deg,#202849,#171d36);border:1px solid #39456f;border-radius:14px;padding:12px;box-shadow:0 5px 0 #090d1c}.stat b{display:block;color:var(--gold);font-size:16px}.stat span{font-size:10px;color:var(--muted)}
+.panel{margin:10px 0}.stage{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.arena{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 72%,#3b3564 0,#1a2141 60%,#171c34 100%);border:1px solid #49547f;border-radius:14px;margin-top:10px;padding:18px;position:relative;overflow:hidden}.enemy{font-size:78px;filter:drop-shadow(0 8px 0 #111);margin:6px 0;animation:bob 1.8s infinite ease-in-out}.hero{font-size:38px;position:absolute;left:18px;bottom:16px}.spark{position:absolute;right:20px;bottom:20px;color:var(--gold);font-size:20px}.enemyname{font-weight:bold;color:#fff}.hpbar{width:80%;height:12px;background:#451f3b;border:1px solid #9d4568;border-radius:20px;overflow:hidden;margin:8px auto}.hpfill{height:100%;background:linear-gradient(90deg,#ff5470,#ff9f68);width:100%;transition:width .15s}.hint{font-size:10px;color:var(--muted);margin-top:4px}.bigbtn{width:100%;border:0;border-radius:13px;padding:16px;margin-top:10px;background:linear-gradient(#ffe08a,#f5a623);color:#38220a;font:1000 16px ui-monospace;box-shadow:0 5px 0 #9a5b13;touch-action:manipulation}.bigbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #9a5b13}.row{display:flex;gap:8px;align-items:center}.smallbtn{flex:1;border:1px solid #4a5685;background:#30395f;color:#fff;border-radius:10px;padding:11px 7px;font:12px ui-monospace}.smallbtn:disabled{opacity:.4}.tabs{position:fixed;z-index:4;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#11162bea;backdrop-filter:blur(12px);display:flex;justify-content:center;gap:5px;border-top:1px solid #39456f}.tab{flex:1;max-width:100px;border:1px solid transparent;background:transparent;color:#aab2d5;border-radius:10px;padding:8px 3px;font:10px ui-monospace}.tab.active{background:#30395f;color:var(--gold);border-color:#6876ad}.tab span{display:block;font-size:19px;margin-bottom:3px}.sectiontitle{font-weight:bold;color:var(--gold);margin-bottom:10px}.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #333e64;font-size:12px}.item:last-child{border:0}.muted{color:var(--muted);font-size:10px}.notice{color:var(--green);font-size:11px;min-height:17px;margin-top:8px;text-align:center}.toggle{border:1px solid #4b5684;background:#30395f;color:#fff;border-radius:20px;padding:7px 10px;font:11px ui-monospace}@keyframes bob{50%{transform:translateY(-8px)}}.toast{color:var(--gold);font-size:12px;min-height:18px;text-align:center;margin:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="logo">⚔ TAP LEGENDS 3.0</div><div class="sub">PIXEL REALMS • IDLE RPG</div></div><button class="toggle" id="soundBtn">♫ SOUND ON</button></header>
+<div class="stats">
+ <div class="stat"><b id="gold">0</b><span>🪙 GOLD</span></div>
+ <div class="stat"><b id="gems">0</b><span>💎 GEMS</span></div>
+ <div class="stat"><b id="power">1</b><span>⚡ POWER</span></div>
+</div>
+<main id="content"></main><div class="toast" id="toast"></div>
+</div>
+<nav class="tabs">
+<button class="tab active" data-tab="battle"><span>⚔️</span>Battle</button>
+<button class="tab" data-tab="heroes"><span>🦸</span>Heroes</button>
+<button class="tab" data-tab="worlds"><span>🌎</span>Worlds</button>
+<button class="tab" data-tab="gear"><span>🎒</span>Gear</button>
+<button class="tab" data-tab="quests"><span>📜</span>Quests</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const defaults={gold:0,gems:10,stage:1,world:0,power:1,weapon:0,armor:0,heroes:1,pet:false,kills:0,sound:true,questClaimed:false};
+let s={...defaults,...JSON.parse(localStorage.getItem('tapLegendsSave')||'{}')};
+let enemyHP=enemyMax(),audioCtx=null;
+const worlds=[['🌲','Verdant Woods','Slime'],['🏜️','Sunken Dunes','Sand Wraith'],['❄️','Frostpeak','Ice Golem'],['🌋','Ember Abyss','Magma Beast'],['🌌','Starfall Realm','Void Dragon']];
+function enemyMax(){return Math.floor(8*Math.pow(1.22,s.stage-1)*(1+s.world*.35))}
+function enemyName(){return s.stage%10===0?'👑 '+worlds[s.world][2]+' BOSS': '👾 '+worlds[s.world][2]}
+function save(){localStorage.setItem('tapLegendsSave',JSON.stringify(s));renderStats()}
+function renderStats(){$('gold').textContent=Math.floor(s.gold);$('gems').textContent=s.gems;$('power').textContent=s.power+s.weapon*2+s.heroes*2+(s.pet?3:0)}
+function say(t){$('toast').textContent=t;setTimeout(()=>{if($('toast').textContent===t)$('toast').textContent=''},1800)}
+function beep(freq=220,dur=.09,type='square',vol=.035){if(!s.sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
+function music(){if(!s.sound)return;let notes=[196,247,294,392,294,247,220,330];notes.forEach((n,i)=>setTimeout(()=>beep(n,.22,'triangle',.012),i*260))}
+let musicTimer=setInterval(music,4200);
+function damage(){let dmg=s.power+s.weapon*2+s.heroes*2+(s.pet?3:0);enemyHP-=dmg;beep(130+Math.random()*100,.08,'square');if(enemyHP<=0){let boss=s.stage%10===0;let reward=8+s.stage*3+(boss?60:0);s.gold+=reward;s.kills++;if(boss){s.gems+=3;say('BOSS DEFEATED! +3 gems')}else say('Monster defeated! +'+reward+' gold');s.stage++;if(s.stage%10===1&&s.stage>1&&s.world<4){s.world++;say('New world unlocked!')}enemyHP=enemyMax();beep(620,.22,'triangle')}save();render()}
+function panel(title,body){return `<section class="panel"><div class="sectiontitle">${title}</div>${body}</section>`}
+function render(){renderStats();let tab=document.querySelector('.tab.active')?.dataset.tab||'battle';let c=$('content');
+if(tab==='battle'){let hp=Math.max(0,enemyHP/enemyMax()*100);c.innerHTML=panel('STAGE '+s.stage+' • '+worlds[s.world][1],`<div class="stage"><span>WORLD ${s.world+1}/5</span><span>${s.stage%10===0?'BOSS ENCOUNTER':'MONSTER ENCOUNTER'}</span></div><div class="arena"><div class="hero">🧙</div><div class="enemy">${s.stage%10===0?'🐉':worlds[s.world][0]==='🌲'?'🟢':s.world===1?'👻':s.world===2?'🧊':s.world===3?'🔥':'🌀'}</div><div class="enemyname">${enemyName()}</div><div class="hpbar"><div class="hpfill" style="width:${hp}%"></div></div><div class="hint">HP ${Math.ceil(enemyHP)} / ${enemyMax()}</div><div class="spark">✨</div></div><button class="bigbtn" id="attack">⚔ TAP TO ATTACK ⚔</button><div class="hint" style="text-align:center">Defeat monsters to earn gold. Bosses drop gems!</div>`)}
+if(tab==='heroes'){c.innerHTML=panel('HERO GUILD',`<div class="item"><span>🧙 Apprentice Mage <div class="muted">Your loyal battle companion</div></span><b>OWNED</b></div><div class="item"><span>🛡️ Guardian Knight <div class="muted">Adds +2 attack power</div></span><b>${s.heroes>1?'OWNED':'🔒'}</b></div><div class="item"><span>🏹 Star Archer <div class="muted">Adds +2 attack power</div></span><b>${s.heroes>2?'OWNED':'🔒'}</b></div><button class="bigbtn" id="hire">RECRUIT HERO • ${50*s.heroes} 🪙</button><div class="muted">Each recruited hero increases your damage.</div>`)}
+if(tab==='worlds'){c.innerHTML=panel('REALM PORTAL',worlds.map((w,i)=>`<div class="item"><span>${w[0]} ${w[1]}</span><button class="smallbtn" data-world="${i}" ${i>s.world?'disabled':''}>${i===s.world?'CURRENT':i<s.world?'REVISIT':'LOCKED'}</button></div>`).join(''))}
+if(tab==='gear'){c.innerHTML=panel('FORGE & COMPANIONS',`<div class="item"><span>🗡️ Sword Lv.${s.weapon}<div class="muted">Upgrade adds +2 power</div></span><button class="smallbtn" id="sword">UPGRADE • ${30+s.weapon*25} 🪙</button></div><div class="item"><span>🛡️ Armor Lv.${s.armor}<div class="muted">A sturdier adventurer</div></span><button class="smallbtn" id="armor">UPGRADE • ${35+s.armor*25} 🪙</button></div><div class="item"><span>🐣 Mystic Pet<div class="muted">Adds +3 power</div></span><button class="smallbtn" id="pet" ${s.pet?'disabled':''}>${s.pet?'OWNED':'HATCH • 8 💎'}</button></div><div class="item"><span>✨ Summon a hero</span><button class="smallbtn" id="summon">SUMMON • 5 💎</button></div>`)}
+if(tab==='quests'){c.innerHTML=panel('DAILY ADVENTURES',`<div class="item"><span>⚔ Defeat 5 monsters<div class="muted">Progress: ${Math.min(5,s.kills)} / 5</div></span><b>${s.kills>=5?'READY':'IN PROGRESS'}</b></div><button class="bigbtn" id="claim" ${s.kills<5||s.questClaimed?'disabled':''}>${s.questClaimed?'REWARD CLAIMED':'CLAIM 25 GOLD + 2 GEMS'}</button><div class="item"><span>📈 Ascension<div class="muted">Reset stage and gain permanent power</div></span><button class="smallbtn" id="ascend" ${s.stage<20?'disabled':''}>ASCEND</button></div>`)}
+c.querySelector('#attack')?.addEventListener('click',damage);
+c.querySelector('#hire')?.addEventListener('click',()=>{let cost=50*s.heroes;if(s.gold>=cost&&s.heroes<3){s.gold-=cost;s.heroes++;say('A new hero joined!');save();render()}else say('Not enough gold or guild is full')});
+c.querySelector('#sword')?.addEventListener('click',()=>upgrade('weapon',30+s.weapon*25));
+c.querySelector('#armor')?.addEventListener('click',()=>upgrade('armor',35+s.armor*25));
+c.querySelector('#pet')?.addEventListener('click',()=>{if(s.gems>=8&&!s.pet){s.gems-=8;s.pet=true;save();render();say('Mystic pet hatched!')}else say('Need 8 gems')});
+c.querySelector('#summon')?.addEventListener('click',()=>{if(s.gems>=5){s.gems-=5;s.power+=Math.random()<.35?3:1;save();render();say('Summon complete! Power increased')}else say('Need 5 gems')});
+c.querySelector('#claim')?.addEventListener('click',()=>{if(s.kills>=5&&!s.questClaimed){s.gold+=25;s.gems+=2;s.questClaimed=true;save();render();say('Quest reward claimed!')}});
+c.querySelector('#ascend')?.addEventListener('click',()=>{if(s.stage>=20){s.stage=1;s.world=0;s.power+=5;s.gold=0;enemyHP=enemyMax();save();render();say('Ascension complete! +5 permanent power')}});
+c.querySelectorAll('[data-world]').forEach(b=>b.addEventListener('click',()=>{s.world=+b.dataset.world;save();render()}));
+}
+function upgrade(k,cost){if(s.gold>=cost){s.gold-=cost;s[k]++;save();render();say('Upgrade complete!')}else say('Not enough gold')}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}));
+$('soundBtn').addEventListener('click',()=>{s.sound=!s.sound;$('soundBtn').textContent=s.sound?'♫ SOUND ON':'♫ SOUND OFF';save();if(s.sound){beep(440,.15,'triangle');music()}});
+if(s.sound)$('soundBtn').textContent='♫ SOUND ON';else $('soundBtn').textContent='♫ SOUND OFF';
+if(!localStorage.getItem('tapLegendsSave'))say('Welcome, hero! Tap the monster to begin.');
+render();setInterval(save,10000);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
