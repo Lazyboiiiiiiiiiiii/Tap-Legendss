@@ -1,6 +1,6 @@
-TAP LEGENDS 4.6 — iPhone Home Screen Web App
+TAP LEGENDS 4.9 — iPhone Home Screen Web App
 
-What's new in 4.6:
+What's new in 4.9:
 - New Supply Shop with permanent power training, gem exchange, and Arcane Focus.
 - Achievement board with eight progress-based milestones.
 - Player statistics dashboard.
@@ -14,3 +14,5 @@ Install/update:
 4. Refresh the game. The service worker cache has been changed to tap-legends-v46.
 
 Your game save is stored locally in the browser under the existing tapLegendsSave key. Do not clear Safari website data if you want to retain it. This is a web app, not an App Store package.
+
+- Version 4.9 adds a vector-drawn character creator with body type, class, skin tone, hair style/color, armor color, custom name, and live battle portrait.
