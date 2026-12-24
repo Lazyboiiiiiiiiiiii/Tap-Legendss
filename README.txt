@@ -1,5 +1,16 @@
-TAP LEGENDS 4.2 — iPhone Home Screen Web App
+TAP LEGENDS 4.6 — iPhone Home Screen Web App
 
-Upload these files to the same HTTPS website address used for your current Tap Legends game, replacing the previous files. Keep the exact same website origin to preserve your browser save. On iPhone, open that address in Safari, tap Share, then Add to Home Screen.
+What's new in 4.6:
+- New Supply Shop with permanent power training, gem exchange, and Arcane Focus.
+- Achievement board with eight progress-based milestones.
+- Player statistics dashboard.
+- Settings panel with sound toggle and save information.
+- Existing battle, heroes, worlds, gear, pets, bonds, quests, and secret developer menu retained.
 
-Version 4.2 adds six collectible pets, four additional guild characters (including female warriors and Sister Aurelia the priest), and affection/romance interactions. Existing save data is migrated automatically.
+Install/update:
+1. Extract this ZIP.
+2. Upload/replace the contents of this folder in the ROOT of your existing website repository.
+3. Keep the same HTTPS website address to preserve localStorage save data.
+4. Refresh the game. The service worker cache has been changed to tap-legends-v46.
+
+Your game save is stored locally in the browser under the existing tapLegendsSave key. Do not clear Safari website data if you want to retain it. This is a web app, not an App Store package.
